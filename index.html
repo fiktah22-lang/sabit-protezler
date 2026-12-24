@@ -3,56 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مراجعة التعويضات الثابتة</title>
-<meta name="description" content="مراجعة مادة Sabit Protezler بالعربية والتركية">
+<title>مراجعة تقنيات الأسنان</title>
+<meta name="description" content="مراجعة مواد تقنيات الأسنان بالعربية والتركية">
+<!--PWA-->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12305a">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="التعويضات">
-<link rel="icon" id="ic">
-<link rel="apple-touch-icon" id="ap">
+<meta name="apple-mobile-web-app-title" content="الأسنان">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!--/PWA-->
 <style>
-html,body{margin:0;height:100%;background:#12305a;overflow:hidden}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-p{position:fixed;inset:0;margin:auto;height:4em;padding:0 24px;text-align:center;color:#fff;font:500 18px/1.8 Tajawal,Tahoma,sans-serif}
-a{color:#f6c437}
+html,body{margin:0;height:100%;background:#12305a}
+#sp{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#fff;font:700 20px/1.6 Tajawal,Tahoma,sans-serif;text-align:center}
+#sp svg{width:150px;height:auto;animation:b 1.6s ease-in-out infinite}
+#lv{transition:transform .5s}
+#sp p{margin:0}#sp small{display:block;font-weight:500;font-size:16px;color:#d5e0f2;min-height:26px}
+#sp button{font:inherit;min-height:50px;padding:8px 26px;border:0;border-radius:14px;background:#f6c437;color:#17233a}
+@keyframes b{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#sp svg,#lv{animation:none}}
 </style>
 </head>
 <body>
-<p id="wait">يُفتح الموقع الآن…<br><a id="direct" target="_top">افتحه مباشرة إن تأخر</a></p>
+<div id="sp" role="status">
+ <svg viewBox="0 0 60 66" aria-hidden="true"><defs><clipPath id="t"><path d="M8 17Q5 33 11 42Q14 62 20 62Q25 62 25 50Q27 42 30 42Q33 42 35 50Q35 62 40 62Q46 62 49 42Q55 33 52 17Q44 3 30 9Q16 3 8 17Z"/></clipPath></defs>
+  <g clip-path="url(#t)"><rect width="60" height="66" fill="#fff" opacity=".18"/><g id="lv" style="transform:translateY(60px)"><path d="M-20 0q10-6 20 0t20 0t20 0t20 0V80H-20Z" fill="#f6c437"/></g></g>
+  <path d="M8 17Q5 33 11 42Q14 62 20 62Q25 62 25 50Q27 42 30 42Q33 42 35 50Q35 62 40 62Q46 62 49 42Q55 33 52 17Q44 3 30 9Q16 3 8 17Z" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+ <p>مراجعة تقنيات الأسنان<small id="ms"></small></p>
+</div>
 <script>
-// أيقونة الموقع
-(function () {
-  var c = document.createElement('canvas'), x = c.getContext('2d');
-  c.width = c.height = 180;
-  x.fillStyle = '#12305a'; x.fillRect(0, 0, 180, 180);
-  x.scale(4.5, 4.5); x.fillStyle = '#f6c437';
-  x.fill(new Path2D('M11 13q-1 8 2 11q2 9 4 9q2 0 2-6q1-3 2 0q0 6 2 6q2 0 4-9q3-3 2-11q-4-6-9-3q-5-3-9 3z'));
-  document.getElementById('ic').href = document.getElementById('ap').href = c.toDataURL();
-})();
+// الصفحة تحفظ الموقع كاملاً على الجهاز بعد أول فتح، فيفتح بعدها فوراً، وتُجلب النسخ الجديدة في الخلفية
+var API = 'https://script.google.com/macros/s/AKfycbyT_K39nnfRA3N1DqBhadKHmtaf4u1iPhhdhIvuE34GMVHBmVR2zXrJodyd3ONhDb72/exec';
+var OK = /^[a-z0-9-]{4,24}$/, HEAD = (document.head.innerHTML.match(/<!--PWA-->[\s\S]*<!--\/PWA-->/) || [''])[0];
+window.SHELL = 1;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 
-// هذه الصفحة تفتح الموقع المنشور على Google Apps Script، وتعطي كل جهاز رمزاً خاصاً يُحفظ عليه التقدّم
-var SITE = 'https://script.google.com/macros/s/AKfycbyT_K39nnfRA3N1DqBhadKHmtaf4u1iPhhdhIvuE34GMVHBmVR2zXrJodyd3ONhDb72/exec';
-var OK = /^[a-z0-9-]{4,24}$/, k = '';
-try { k = localStorage.getItem('sabit-key') || ''; } catch (e) {}
-if (!OK.test(k)) {
-  var abc = 'abcdefghjkmnpqrstuvwxyz23456789';
-  k = 's-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), function (n) { return abc[n % abc.length]; }).join('');
-  try { localStorage.setItem('sabit-key', k); } catch (e) {}
+// خادم Google يرفض الطلب أحياناً، فيُعاد مرتين
+function post(b, keep, n) {
+  return fetch(API, { method: 'POST', body: JSON.stringify(b), keepalive: !!keep, credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
+    .catch(function (e) {
+      if ((n || 0) > 1) throw e;
+      return new Promise(function (ok) { setTimeout(ok, 500 + (n || 0) * 1200); }).then(function () { return post(b, keep, (n || 0) + 1); });
+    });
 }
-var url = SITE + '?k=' + k;
-document.getElementById('direct').href = url;
-var f = document.createElement('iframe');
-f.title = 'مراجعة التعويضات الثابتة';
-f.allow = 'clipboard-write; fullscreen';
-f.onload = function () { document.getElementById('wait').hidden = true; };
-f.src = url;
-document.body.appendChild(f);
-addEventListener('message', function (e) {
-  var v = e.data && e.data.sabitKey;
-  if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) && typeof v === 'string' && OK.test(v)) {
-    try { localStorage.setItem('sabit-key', v); } catch (x) {}
+// التخزين على الجهاز
+function box() { return window.caches ? caches.open('tooth-v1') : Promise.reject(0); }
+function get(k) { return box().then(function (c) { return c.match(k); }).then(function (r) { return r ? r.text() : null; }).catch(function () { return null; }); }
+function put(k, v) { return box().then(function (c) { return c.put(k, new Response(v)); }).catch(function () {}); }
+
+// التطبيق ينادي الخادم بأسلوب google.script.run نفسه
+function runner(ok, no) {
+  function call(fn) {
+    return function (a, b) {
+      var p = fn === 'deck'
+        ? get('deck/' + a).then(function (v) { return v || post({ fn: 'deck', k: a }).then(function (r) { return r.json(); }).then(function (o) { if (!o.v) throw new Error(o.error); put('deck/' + a, o.v); return o.v; }); })
+        : post({ fn: fn, k: a, v: b }, fn === 'saveProgress' && String(b).length < 20000).then(function (r) { return r.json(); }).then(function (o) { if (o.error) throw new Error(o.error); return o.v; });
+      p.then(ok || function () {}, no || function () {});
+    };
   }
+  return { withSuccessHandler: function (f) { return runner(f, no); }, withFailureHandler: function (f) { return runner(ok, f); },
+    deck: call('deck'), loadProgress: call('loadProgress'), saveProgress: call('saveProgress') };
+}
+window.google = { script: { run: runner() } };
+
+// لكل جهاز رمز يُحفظ عليه تقدّمه
+function key() {
+  var k = '';
+  try { k = localStorage.getItem('sabit1-key') || localStorage.getItem('sabit-key') || ''; } catch (e) {}
+  if (!OK.test(k)) {
+    var abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+    k = 's-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), function (n) { return abc[n % abc.length]; }).join('');
+  }
+  try { localStorage.setItem('sabit-key', k); } catch (e) {}
+  return k;
+}
+function show(t) {
+  var h = t.slice(t.indexOf('\n') + 1).replace('/*KEY0*/', function () { return 'window.KEY0=' + JSON.stringify(key()) + ';'; }).replace('<head>', function () { return '<head>' + HEAD; });
+  document.open(); document.write(h); document.close();
+}
+// النص المحمَّل: رقم النسخة في السطر الأول ثم صفحة الموقع
+function pull(have, step) {
+  return post({ fn: 'app', have: have || '' }).then(function (r) {
+    if (!step || !r.body) return r.text();
+    var rd = r.body.getReader(), all = [], n = 0;
+    return rd.read().then(function f(x) {
+      if (x.done) return new Blob(all).text();
+      all.push(x.value); n += x.value.length; step(n); return rd.read().then(f);
+    });
+  }).then(function (t) {
+    if (t === 'same') return null;
+    if (t.length < 1e5 || t.lastIndexOf('</html>') < 0) throw new Error('bad');
+    return t;
+  });
+}
+function fresh(have) {
+  pull(have).then(function (t) {
+    if (!t) return;
+    put('app', t).then(function () {
+      var b = document.createElement('button');
+      b.textContent = 'نسخة جديدة جاهزة. اضغط للتحديث';
+      b.style.cssText = 'position:fixed;z-index:99;inset-inline:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin:auto;max-width:360px;background:#f6c437;color:#17233a;border:0;font-weight:700;box-shadow:0 8px 28px #0005';
+      b.onclick = function () { location.reload(); };
+      document.body.appendChild(b);
+    });
+  }).catch(function () {});
+}
+function first() {
+  var ms = document.getElementById('ms'), lv = document.getElementById('lv'), p = 6, big = 1800000;
+  function level(x) { p = Math.max(p, Math.min(96, x)); lv.style.transform = 'translateY(' + (62 - p * .6) + 'px)'; }
+  ms.textContent = 'أول مرة فقط: يُنزَّل على جهازك الآن…';
+  var tick = setInterval(function () { level(p + (45 - p) * .06); }, 250);
+  pull('', function (n) { clearInterval(tick); level(45 + n / big * 55); }).then(function (t) { clearInterval(tick); level(96); put('app', t); show(t); })
+    .catch(function () {
+      clearInterval(tick); ms.textContent = 'لم يكتمل التنزيل. تأكد من الإنترنت.';
+      if (document.querySelector('#sp button')) return;
+      var b = document.createElement('button'); b.textContent = 'أعد المحاولة'; b.onclick = function () { location.reload(); };
+      document.getElementById('sp').appendChild(b);
+    });
+}
+get('app').then(function (t) {
+  if (!t) return first();
+  show(t);
+  setTimeout(function () { fresh(t.slice(0, t.indexOf('\n'))); }, 1500);
 });
 </script>
 </body>
