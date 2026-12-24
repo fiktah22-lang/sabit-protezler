@@ -31,11 +31,16 @@ a{color:#f6c437}
   document.getElementById('ic').href = document.getElementById('ap').href = c.toDataURL();
 })();
 
-// هذه الصفحة تفتح الموقع المنشور على Google Apps Script، وتتذكّر رمز الحفظ في هذا الجهاز
+// هذه الصفحة تفتح الموقع المنشور على Google Apps Script، وتعطي كل جهاز رمزاً خاصاً يُحفظ عليه التقدّم
 var SITE = 'https://script.google.com/macros/s/AKfycbyT_K39nnfRA3N1DqBhadKHmtaf4u1iPhhdhIvuE34GMVHBmVR2zXrJodyd3ONhDb72/exec';
 var OK = /^[a-z0-9-]{4,24}$/, k = '';
 try { k = localStorage.getItem('sabit-key') || ''; } catch (e) {}
-var url = SITE + (OK.test(k) ? '?k=' + k : '');
+if (!OK.test(k)) {
+  var abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+  k = 's-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), function (n) { return abc[n % abc.length]; }).join('');
+  try { localStorage.setItem('sabit-key', k); } catch (e) {}
+}
+var url = SITE + '?k=' + k;
 document.getElementById('direct').href = url;
 var f = document.createElement('iframe');
 f.title = 'مراجعة التعويضات الثابتة';
